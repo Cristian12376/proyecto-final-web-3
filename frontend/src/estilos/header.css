@@ -1,0 +1,67 @@
+.cabecera {
+  position: sticky; top: 0; z-index: 1000; height: var(--alto-header);
+  border-bottom: 1px solid transparent; transition: border-color 0.3s, box-shadow 0.3s;
+}
+.cabecera::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(10, 10, 10, 0.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background 0.3s;
+}
+.cabecera.con-fondo, .cabecera.menu-abierto { border-bottom-color: #242424; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); }
+.cabecera.con-fondo::before, .cabecera.menu-abierto::before { background: rgba(8, 8, 8, 0.96); }
+
+.cabecera-interior {
+  height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+
+.marca-nav { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-titulo); font-size: 1.9rem; letter-spacing: 3px; color: #fff; text-transform: uppercase; line-height: 1; }
+.marca-nav b { font-weight: 400; color: var(--oro); }
+.marca-nav i { color: var(--oro); font-size: 1.5rem; transition: transform 0.5s; }
+.marca-nav:hover i { transform: rotate(-35deg); }
+
+.menu { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: flex-end; }
+.menu ul { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.menu ul a {
+  position: relative; display: block; padding: 10px 14px; text-decoration: none; color: var(--texto);
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s;
+}
+.menu ul a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--oro); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.menu ul a:hover, .menu ul a.activo { color: var(--oro); }
+.menu ul a:hover::after, .menu ul a.activo::after { transform: scaleX(1); }
+
+.menu-sesion { display: flex; align-items: center; gap: 10px; padding-left: 22px; border-left: 1px solid #2d2d2d; }
+.usuario-nav { color: var(--oro-claro); font-size: 0.85rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.usuario-nav small { color: var(--muted); text-transform: uppercase; font-size: 0.65rem; letter-spacing: 1px; border: 1px solid #333; border-radius: 20px; padding: 1px 8px; }
+.menu-sesion .btn-borde { padding: 8px 18px; font-size: 0.75rem; }
+
+.btn-menu { display: none; width: 46px; height: 46px; background: none; border: 1px solid #3a3a3a; border-radius: 12px; cursor: pointer; position: relative; padding: 0; }
+.btn-menu span { position: absolute; left: 12px; right: 12px; height: 2px; background: var(--oro); border-radius: 2px; transition: transform 0.3s, opacity 0.2s, top 0.3s; }
+.btn-menu span:nth-child(1) { top: 15px; }
+.btn-menu span:nth-child(2) { top: 22px; }
+.btn-menu span:nth-child(3) { top: 29px; }
+.menu-abierto .btn-menu span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.menu-abierto .btn-menu span:nth-child(2) { opacity: 0; }
+.menu-abierto .btn-menu span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+@media (max-width: 960px) {
+  .btn-menu { display: block; }
+  .menu {
+    position: fixed; top: var(--alto-header); left: 0; right: 0; bottom: 0; height: calc(100vh - var(--alto-header)); height: calc(100dvh - var(--alto-header));
+    flex-direction: column; justify-content: flex-start; align-items: stretch; z-index: 1001;
+    gap: 0; padding: 20px clamp(16px, 5vw, 32px) calc(40px + env(safe-area-inset-bottom)); background: #080808; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    opacity: 0; visibility: hidden; transform: translateY(-14px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  }
+  .menu.abierto { opacity: 1; visibility: visible; transform: none; }
+  .menu ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .menu ul li { border-bottom: 1px solid #1d1d1d; }
+  .menu ul a { padding: 18px 6px; font-size: 1.05rem; }
+  .menu ul a::after { left: 6px; right: auto; width: 40px; bottom: 10px; }
+  .menu-sesion { flex-direction: column; align-items: stretch; border-left: none; padding: 26px 0 0; gap: 12px; text-align: center; }
+  .menu-sesion .btn-borde, .menu-sesion .btn-oro { width: 100%; padding: 14px; font-size: 0.85rem; }
+  .menu-sesion .enlace-sutil { padding: 12px; }
+  .usuario-nav { justify-content: center; font-size: 1rem; }
+}
+@media (max-width: 400px) {
+  .marca-nav { font-size: 1.55rem; letter-spacing: 2px; }
+}

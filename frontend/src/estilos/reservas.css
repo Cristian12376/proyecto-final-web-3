@@ -1,0 +1,32 @@
+.reservas-section { padding: clamp(40px, 7vw, 80px) clamp(14px, 4vw, 24px) 40px; text-align: center; background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(224, 160, 48, 0.12), transparent 70%), var(--fondo); }
+.titulo-reservas { font-family: var(--f-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: 3px; color: var(--oro); font-size: clamp(2.4rem, 7vw, 4rem); margin: 0; }
+.subtitulo-reservas { color: var(--muted); letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; margin: 6px 0 28px; }
+
+.form-reserva { width: 100%; max-width: 660px; margin: 0 auto; text-align: left; background: var(--superficie); border: 1px solid var(--borde); border-radius: 22px; padding: clamp(20px, 4vw, 38px); box-shadow: var(--sombra); }
+
+.campo-form { margin-bottom: 18px; }
+.campo-form > label { display: block; margin-bottom: 7px; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--oro-claro); }
+.campo-form input, .campo-form select, .campo-form textarea {
+  width: 100%; background: #0e0e0e; border: 1px solid #333; color: #fff; border-radius: 12px; padding: 13px 15px;
+  font: inherit; font-size: 0.95rem; color-scheme: dark; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.campo-form textarea { min-height: 96px; resize: vertical; }
+.campo-form input::placeholder, .campo-form textarea::placeholder { color: #6a6a6a; }
+.campo-form input:focus, .campo-form select:focus, .campo-form textarea:focus { outline: none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(224, 160, 48, 0.2); background: #121212; }
+.campo-form select option { background: #111; }
+
+.input-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.input-doble > .campo-form { margin-bottom: 18px; }
+
+.btn-reservar {
+  width: 100%; margin-top: 6px; padding: 15px; border: none; border-radius: 50px; cursor: pointer;
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro) 55%, var(--oro-oscuro)); color: #111;
+  font-family: inherit; font-weight: 700; letter-spacing: 2px; font-size: 0.9rem; text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(224, 160, 48, 0.28); transition: transform 0.25s, box-shadow 0.25s;
+}
+.btn-reservar:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(224, 160, 48, 0.45); }
+
+@media (max-width: 600px) {
+  .input-doble { grid-template-columns: 1fr; gap: 0; }
+  .campo-form input, .campo-form select, .campo-form textarea { font-size: 16px; }
+}

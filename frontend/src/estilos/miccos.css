@@ -1,0 +1,23 @@
+/* Identidad Miccos: tricolor boliviano y secciones propias */
+.portada-fondo::before { background: linear-gradient(180deg, #d52b1e 0 33%, #f9e300 33% 66%, #007934 66% 100%); width: 10px; opacity: 0.9; }
+.pie::before { background: linear-gradient(90deg, #d52b1e 0 33%, #f9e300 33% 66%, #007934 66% 100%); height: 4px; }
+.portada-grid.una-columna { grid-template-columns: 1fr; max-width: 860px; }
+.sello-plato { display: inline-block; font-size: 4rem; margin-bottom: 8px; }
+.grid-esp { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.esp { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 28px 24px; transition: transform .3s, border-color .3s; }
+.esp:hover { transform: translateY(-6px); border-color: var(--oro-oscuro); }
+.esp .emoji { font-size: 2.6rem; display: block; margin-bottom: 8px; }
+.esp h3 { font-family: var(--f-titulo); font-weight: 400; letter-spacing: 1.5px; font-size: 1.7rem; color: #fff; margin: 0 0 6px; }
+.esp p { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
+.esp b { color: var(--oro); }
+.pasos-m { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+.paso-m { text-align: center; padding: 26px 20px; }
+.paso-m i { font-size: 2.2rem; color: var(--oro); }
+.paso-m span { display: block; font-family: var(--f-titulo); font-size: 2.4rem; color: #fff; }
+.paso-m p { color: var(--muted); margin: 4px 0 0; }
+.horario-m { max-width: 520px; margin: 0 auto; display: grid; gap: 10px; }
+.horario-m div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--borde); padding: 8px 0; }
+.horario-m b { color: var(--oro); }
+.prod-vacio { display: grid; place-items: center; height: 100%; min-height: 170px; font-size: 3.6rem; background: linear-gradient(135deg, #2a1a10, #1a0f0a); }
+.miniatura-vacia { display: inline-grid; place-items: center; width: 44px; height: 44px; font-size: 1.6rem; background: #2a1a10; border-radius: 8px; }
+.esp-img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; display: block; }
